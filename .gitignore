@@ -1,0 +1,8 @@
+# Local notes and design-tool files (not part of the website)
+Description.txt
+.impeccable/
+
+# OS clutter
+Thumbs.db
+desktop.ini
+.DS_Store

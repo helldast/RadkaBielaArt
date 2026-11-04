@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obrazy · Radka Biela Art</title>
+<meta name="description" content="Galerie olejomaleb Radky Biely. Filtrujte podle dostupnosti, techniky, velikosti a námětu.">
+<meta name="theme-color" content="#F3F4F0">
+<link rel="icon" href="logo/svg/radka-biela-art_favicon.svg" type="image/svg+xml">
+<link rel="icon" href="logo/png/radka-biela-art_favicon_32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="logo/png/radka-biela-art_favicon_180.png">
+<meta property="og:title" content="Obrazy · Radka Biela Art">
+<meta property="og:description" content="Olejomalby: krajiny a zátiší inspirované impresionismem.">
+<meta property="og:image" content="paintings/2.jpg">
+<link rel="preload" href="assets/fonts/marcellus-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="gallery">
+<a class="skip" href="#main">Přeskočit na obsah</a>
+
+<header class="site-header">
+  <a class="brand" href="index.html"><img src="logo/svg/radka-biela-art_horizontal_black.svg" alt="Radka Biela Art, úvod" width="488" height="100"></a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>Menu</button>
+  <nav class="site-nav" id="site-nav" aria-label="Hlavní navigace">
+    <ul>
+      <li><a href="obrazy.html" aria-current="page">Obrazy</a></li>
+      <li><a href="cenik.html">Ceník</a></li>
+      <li><a href="spoluprace.html">Spolupráce</a></li>
+      <li><a href="vystavy.html">Výstavy</a></li>
+      <li><a href="o-mne.html">O mně</a></li>
+      <li><a href="kontakt.html">Kontakt</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+  <div class="page-head">
+    <h1 class="page-title">Obrazy</h1>
+    <p class="lede">Obrazy jsou zobrazené ve vzájemném měřítku: větší plátno je i na obrazovce větší. Cenu podle kategorie najdete v <a href="cenik.html">ceníku</a>.</p>
+  </div>
+  <div class="filters" id="filters" aria-label="Filtry"></div>
+  <div class="filter-bar">
+    <p aria-live="polite"><span id="result-count" class="num">4 obrazy</span> <button type="button" class="linkish" data-reset hidden>Zrušit filtry</button></p>
+    <p class="scale-note"><i aria-hidden="true"></i> 10 cm</p>
+  </div>
+  <ul class="wall" id="wall">
+    <li class="work" style="--w:50;--h:70"><a href="obraz.html?id=ostrava-svinov"><div class="frame"><img src="paintings/thumb/1.jpg" alt="Ostrava-Svinov"></div><div class="cap"><span class="t">Ostrava-Svinov</span><span class="m">50 × 70 cm</span></div></a></li>
+    <li class="work" style="--w:70;--h:50"><a href="obraz.html?id=vinice"><div class="frame"><img src="paintings/thumb/2.jpg" alt="Vinice"></div><div class="cap"><span class="t">Vinice</span><span class="m">50 × 70 cm</span></div></a></li>
+    <li class="work" style="--w:40;--h:30"><a href="obraz.html?id=cesky-krumlov"><div class="frame"><img src="paintings/thumb/3.jpg" alt="Český Krumlov"></div><div class="cap"><span class="t">Český Krumlov</span><span class="m">30 × 40 cm</span></div></a></li>
+    <li class="work" style="--w:20;--h:60"><a href="obraz.html?id=pivonka"><div class="frame"><img src="paintings/thumb/4.jpg" alt="Pivoňka"></div><div class="cap"><span class="t">Pivoňka</span><span class="m">20 × 60 cm</span></div></a></li>
+  </ul>
+  <div class="empty" id="empty" hidden>
+    <h2>Tuto kombinaci zatím nemám</h2>
+    <p>Žádný obraz neodpovídá všem vybraným filtrům. Zkuste některý zrušit, nebo mi napište o obraz na zakázku.</p>
+    <p><button type="button" class="btn btn--ghost" data-reset>Zrušit filtry</button></p>
+  </div>
+  <p class="set-foot section" style="padding-top:var(--s4)"><span>Další obrazy postupně přibývají, některé právě vznikají.</span><a class="more" href="spoluprace.html">Obraz na zakázku <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><img src="logo/svg/radka-biela-art_stacked_black.svg" alt="Radka Biela Art" width="381" height="204"></div>
+      <div>
+        <h2>Stránky</h2>
+        <ul><li><a href="obrazy.html">Obrazy</a></li><li><a href="cenik.html">Ceník</a></li><li><a href="spoluprace.html">Spolupráce</a></li><li><a href="vystavy.html">Výstavy</a></li><li><a href="o-mne.html">O mně</a></li></ul>
+      </div>
+      <div>
+        <h2>Kontakt</h2>
+        <ul><li><a href="mailto:radkabiela.art@gmail.com">radkabiela.art@gmail.com</a></li><li><a class="num" href="tel:+420602879044">602 879 044</a></li><li>Facebook a Instagram brzy</li><li><a href="kontakt.html#formular">Kontaktní formulář</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-base"><span>© <span data-year>2026</span> Radka Biela</span><span>Originální obrazy, malované ručně.</span></div>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

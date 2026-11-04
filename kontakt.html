@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontakt · Radka Biela Art</title>
+<meta name="description" content="Napište Radce Biele: rezervace obrazu, koupě, obraz na zakázku nebo dotaz.">
+<meta name="theme-color" content="#F3F4F0">
+<link rel="icon" href="logo/svg/radka-biela-art_favicon.svg" type="image/svg+xml">
+<link rel="icon" href="logo/png/radka-biela-art_favicon_32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="logo/png/radka-biela-art_favicon_180.png">
+<meta property="og:title" content="Kontakt · Radka Biela Art">
+<meta property="og:description" content="Olejomalby: krajiny a zátiší inspirované impresionismem.">
+<meta property="og:image" content="paintings/2.jpg">
+<link rel="preload" href="assets/fonts/marcellus-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="contact">
+<a class="skip" href="#main">Přeskočit na obsah</a>
+
+<header class="site-header">
+  <a class="brand" href="index.html"><img src="logo/svg/radka-biela-art_horizontal_black.svg" alt="Radka Biela Art, úvod" width="488" height="100"></a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>Menu</button>
+  <nav class="site-nav" id="site-nav" aria-label="Hlavní navigace">
+    <ul>
+      <li><a href="obrazy.html">Obrazy</a></li>
+      <li><a href="cenik.html">Ceník</a></li>
+      <li><a href="spoluprace.html">Spolupráce</a></li>
+      <li><a href="vystavy.html">Výstavy</a></li>
+      <li><a href="o-mne.html">O mně</a></li>
+      <li><a href="kontakt.html" aria-current="page">Kontakt</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+  <div class="page-head">
+    <h1 class="page-title">Kontakt</h1>
+    <p class="lede">Rezervace obrazu, obraz na zakázku, nebo jen otázka? Napište mi. Ozvu se Vám co nejdříve.</p>
+  </div>
+  <div class="contact-grid section" style="padding-top:0">
+    <div>
+      <div class="contact-lines">
+        <a href="mailto:radkabiela.art@gmail.com">radkabiela.art@gmail.com</a>
+        <a class="num" href="tel:+420602879044">602 879 044</a>
+      </div>
+      <p style="margin-top:var(--s3);color:var(--ink-2)">Facebook a Instagram připravuji.</p>
+      <div class="notice" style="margin-top:var(--s5)">
+        <h2>Jak to bude dál</h2>
+        <p>Po odeslání se Vám ozvu a domluvíme podrobnosti. Celý postup najdete na stránce <a href="spoluprace.html">Spolupráce</a>.</p>
+      </div>
+    </div>
+
+    <div id="formular">
+      <form class="form" id="inquiry" novalidate>
+        <div class="row">
+          <div class="field">
+            <label for="f-typ">Co Vás zajímá</label>
+            <select class="select" id="f-typ" name="typ">
+              <option value="rezervace">Rezervace obrazu</option>
+              <option value="koupe">Koupě obrazu</option>
+              <option value="zakazka">Obraz na zakázku</option>
+              <option value="dotaz">Jiný dotaz</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-obraz">Obraz <span class="opt">(nepovinné)</span></label>
+            <select class="select" id="f-obraz" name="obraz"><option value="">Žádný konkrétní</option></select>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="f-jmeno">Jméno a příjmení</label>
+            <input class="input" id="f-jmeno" name="jmeno" type="text" autocomplete="name" required aria-describedby="err-jmeno">
+            <p class="err" id="err-jmeno"></p>
+          </div>
+          <div class="field">
+            <label for="f-email">E-mail</label>
+            <input class="input" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="err-email">
+            <p class="err" id="err-email"></p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-telefon">Telefon <span class="opt">(nepovinné)</span></label>
+          <input class="input" id="f-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel">
+        </div>
+        <div class="field">
+          <label for="f-zprava">Zpráva</label>
+          <textarea class="textarea" id="f-zprava" name="zprava" required aria-describedby="err-zprava" placeholder="Např. o jaký obraz máte zájem, kam by měl viset, nebo jakou máte představu o obrazu na zakázku."></textarea>
+          <p class="err" id="err-zprava"></p>
+        </div>
+        <div class="field">
+          <label class="check"><input type="checkbox" name="souhlas" required aria-describedby="err-souhlas"><span>Souhlasím se zpracováním svých údajů za účelem vyřízení této zprávy.</span></label>
+          <p class="err" id="err-souhlas"></p>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="f-web">Nevyplňujte</label><input id="f-web" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
+        <p class="form-status" id="form-status" role="status"></p>
+        <div><button class="btn" type="submit">Odeslat zprávu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
+      </form>
+      <div class="form-done" id="form-done" tabindex="-1" hidden>
+        <h2>Děkuji za zprávu</h2>
+        <p>Vaše zpráva dorazila. Ozvu se Vám co nejdříve na e-mail, který jste uvedli.</p>
+        <p><a class="more" href="obrazy.html">Zpět k obrazům <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><img src="logo/svg/radka-biela-art_stacked_black.svg" alt="Radka Biela Art" width="381" height="204"></div>
+      <div>
+        <h2>Stránky</h2>
+        <ul><li><a href="obrazy.html">Obrazy</a></li><li><a href="cenik.html">Ceník</a></li><li><a href="spoluprace.html">Spolupráce</a></li><li><a href="vystavy.html">Výstavy</a></li><li><a href="o-mne.html">O mně</a></li></ul>
+      </div>
+      <div>
+        <h2>Kontakt</h2>
+        <ul><li><a href="mailto:radkabiela.art@gmail.com">radkabiela.art@gmail.com</a></li><li><a class="num" href="tel:+420602879044">602 879 044</a></li><li>Facebook a Instagram brzy</li><li><a href="kontakt.html#formular">Kontaktní formulář</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-base"><span>© <span data-year>2026</span> Radka Biela</span><span>Originální obrazy, malované ručně.</span></div>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
