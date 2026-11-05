@@ -56,6 +56,7 @@ window.RB = {
    * subject: "krajina" | "zatisi"
    * category: "A" | "B" | "C" | null (null = not assigned yet)
    * accent: a colour from the painting, re-tints the page while it is shown.
+   * featured: true = also shown in the big painting at the top of the home page.
    * dabs: five close-up points (x, y in % of the image), with the colour found there.
    */
   paintings: [
@@ -83,6 +84,7 @@ window.RB = {
     },
     {
       id: "vinice",
+      featured: true, // shown in the big rotating painting at the top of the home page
       title: "Vinice",
       image: "paintings/2.jpg",
       thumb: "paintings/thumb/2.jpg",
@@ -105,6 +107,7 @@ window.RB = {
     },
     {
       id: "cesky-krumlov",
+      featured: true,
       title: "Český Krumlov",
       image: "paintings/3.jpg",
       thumb: "paintings/thumb/3.jpg",

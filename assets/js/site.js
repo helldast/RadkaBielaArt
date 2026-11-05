@@ -109,20 +109,25 @@
   /* ---------- home ---------- */
   function home() {
     var hero = $("#hero");
-    if (hero && RB.paintings.length) {
-      var idx = Math.max(0, byId(hero.getAttribute("data-start") || ""));
+    /* the hero shows only paintings marked `featured: true` in data.js (all of them if none are) */
+    var feat = RB.paintings.filter(function (p) { return p.featured; });
+    if (!feat.length) feat = RB.paintings;
+    if (hero && feat.length) {
+      var idx = 0;
+      feat.forEach(function (p, i) { if (p.id === hero.getAttribute("data-start")) idx = i; });
       var stage = new Stage(hero, { hint: "Klepněte na barvu a podívejte se zblízka na tah štětce." });
       var count = $("#hero-count"), title = $("#hero-title"), meta = $("#hero-meta"), link = $("#hero-link"), live = $("#hero-live");
       var show = function (i, animate) {
-        idx = (i + RB.paintings.length) % RB.paintings.length;
-        var p = RB.paintings[idx];
+        idx = (i + feat.length) % feat.length;
+        var p = feat[idx];
         stage.render(p, animate);
-        count.innerHTML = "<b>" + pad(idx + 1) + "</b> / " + pad(RB.paintings.length) + " · " + esc(p.title) + " · " + esc(p.size);
+        count.innerHTML = "<b>" + pad(idx + 1) + "</b> / " + pad(feat.length) + " · " + esc(p.title) + " · " + esc(p.size);
         title.textContent = p.title;
         meta.innerHTML = esc(technique(p)) + ", " + esc(p.size) + " · " + statusHTML(p);
         link.href = "obraz.html?id=" + encodeURIComponent(p.id);
-        if (live && animate) live.textContent = "Obraz " + (idx + 1) + " z " + RB.paintings.length + ": " + p.title;
+        if (live && animate) live.textContent = "Obraz " + (idx + 1) + " z " + feat.length + ": " + p.title;
       };
+      if (feat.length < 2) $(".steppers", hero).hidden = true;
       $("#hero-prev").addEventListener("click", function () { show(idx - 1, true); });
       $("#hero-next").addEventListener("click", function () { show(idx + 1, true); });
       show(idx, false);
