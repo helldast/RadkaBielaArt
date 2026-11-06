@@ -448,3 +448,9 @@ button { font: inherit; color: inherit; }
 .photo-soon-box p { font-size: .8125rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
 
 @media (max-width: 480px) { .nav-toggle { padding: 11px; gap: 0; } }
+
+/* home invite band: compact */
+.section--invite { padding: var(--s5) 0; }
+.invite { align-items: center; }
+.invite p + p { margin-top: var(--s2); }
+.invite .hero-actions { margin-top: var(--s3); }
