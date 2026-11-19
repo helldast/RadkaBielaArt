@@ -454,3 +454,26 @@ button { font: inherit; color: inherit; }
 .invite { align-items: center; }
 .invite p + p { margin-top: var(--s2); }
 .invite .hero-actions { margin-top: var(--s3); }
+
+/* small print: colour disclaimer on gallery and detail */
+.page-note { margin-top: var(--s2); font-size: .875rem; color: var(--ink-2); }
+.detail-copy .page-note { margin-top: var(--s4); }
+
+/* exhibition details: entry note, opening hours, leaflet */
+.stratum .where .ex-note { color: var(--ink); font-weight: 500; }
+.stratum .where .ex-hours { margin-top: var(--s2); line-height: 1.7; }
+.stratum .where .ex-hours span { display: block; font-size: .75rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
+.stratum .where .more { margin-top: var(--s2); }
+
+/* hero: fixed stage height so switching between landscape and square paintings doesn't move the page */
+.hero .stage { container-type: inline-size; }
+.hero .stage-box { height: min(75cqw, clamp(360px, calc(100svh - 230px), 720px)); }
+.hero .plate img { max-height: min(75cqw, clamp(360px, calc(100svh - 230px), 720px)); }
+@media (max-width: 900px) {
+  .hero .stage-box { height: min(75cqw, 70svh); }
+  .hero .plate img { max-height: min(75cqw, 70svh); }
+}
+
+/* home statement: on the light ground, separated by a rule, so it doesn't merge with the grey contact band */
+.section--statement { padding: 0 0 var(--s5); }
+.section--statement .statement { padding-top: var(--s5); background: linear-gradient(var(--rule), var(--rule)) top center / calc(100% - 2 * var(--gutter)) 1px no-repeat; }

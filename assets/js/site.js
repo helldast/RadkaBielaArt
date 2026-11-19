@@ -132,27 +132,6 @@
       $("#hero-next").addEventListener("click", function () { show(idx + 1, true); });
       show(idx, false);
     }
-
-    var list = $("#set-list"), prev = $("#set-preview img");
-    if (list) {
-      list.innerHTML = RB.paintings.map(function (p, i) {
-        return '<li class="set-row"><a href="obraz.html?id=' + encodeURIComponent(p.id) + '" data-i="' + i + '">' +
-          '<span class="no num">' + pad(i + 1) + '</span><span class="t">' + esc(p.title) + '</span>' +
-          '<span class="m">' + esc(technique(p)) + " · " + esc(p.size) + "</span>" +
-          '<span class="s">' + statusHTML(p) + "</span></a></li>";
-      }).join("");
-      var setPrev = function (i) {
-        var p = RB.paintings[i]; if (!prev || !p) return;
-        prev.src = p.thumb; prev.alt = p.alt || p.title;
-      };
-      $$("a", list).forEach(function (a) {
-        var i = +a.getAttribute("data-i");
-        a.addEventListener("mouseenter", function () { setPrev(i); });
-        a.addEventListener("focus", function () { setPrev(i); });
-      });
-      setPrev(0);
-    }
-    exhibitionsInto($("#home-strata"), true);
   }
 
   /* ---------- exhibitions ---------- */
@@ -160,7 +139,10 @@
     var s = exState(e);
     var tag = s === "upcoming" ? "Připravujeme" : s === "current" ? "Právě probíhá" : "Proběhlo";
     return '<li class="stratum' + (s === "past" ? " is-past" : "") + '"><p class="when num">' + esc(fmtRange(e)) + "</p>" +
-      '<div class="where"><h3>' + esc(e.venue) + "</h3>" + (e.city ? "<p>" + esc(e.city) + "</p>" : "") + (e.note ? "<p>" + esc(e.note) + "</p>" : "") + "</div>" +
+      '<div class="where"><h3>' + esc(e.venue) + "</h3>" + (e.address ? "<p>" + esc(e.address) + "</p>" : e.city ? "<p>" + esc(e.city) + "</p>" : "") +
+        (e.note ? '<p class="ex-note">' + esc(e.note) + "</p>" : "") +
+        (e.hours ? '<p class="ex-hours"><span>Otevírací doba</span>' + e.hours.map(esc).join("<br>") + "</p>" : "") +
+        (e.leaflet ? '<p><a class="more" href="' + encodeURI(e.leaflet) + '" target="_blank" rel="noopener">Stáhnout leták (PDF)</a></p>' : "") + "</div>" +
       '<p class="tag">' + tag + "</p></li>";
   }
   function exhibitionsInto(el, onlyFuture) {
@@ -268,7 +250,7 @@
       '<div><dt>Rok</dt><dd class="num">' + esc(p.year) + "</dd></div>" +
       "<div><dt>Námět</dt><dd>" + esc(L("subject", p.subject)) + "</dd></div>" +
       "<div><dt>Dostupnost</dt><dd>" + statusHTML(p) + "</dd></div>" +
-      "<div><dt>Cenová kategorie</dt><dd>" + cat + "</dd></div></dl>" + action + "</div></div>" +
+      "<div><dt>Cenová kategorie</dt><dd>" + cat + "</dd></div></dl>" + action + '<p class="page-note">Barvy na fotografii se mohou od skutečnosti mírně lišit.</p>' + "</div></div>" +
       '<nav class="pager" aria-label="Další obrazy"><a href="obraz.html?id=' + encodeURIComponent(prevP.id) + '"><span>Předchozí</span><b>' + esc(prevP.title) + "</b></a>" +
       '<a href="obraz.html?id=' + encodeURIComponent(nextP.id) + '"><span>Další</span><b>' + esc(nextP.title) + "</b></a></nav>";
     var st = new Stage($("#detail-stage").parentNode, { hint: "Klepněte na barvu a podívejte se zblízka na tah štětce." });
