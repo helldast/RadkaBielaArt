@@ -52,6 +52,40 @@
   }
   $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
+  /* ---------- smart header: slim bar that hides on scroll down, returns on scroll up ---------- */
+  var header = $(".site-header");
+  if (header) {
+    var slot = document.createElement("div");
+    slot.className = "header-slot";
+    header.parentNode.insertBefore(slot, header);
+    slot.appendChild(header);
+    var measure = function () { if (!header.classList.contains("is-stuck")) slot.style.height = header.offsetHeight + "px"; };
+    measure();
+    window.addEventListener("resize", measure);
+    var lastY = window.scrollY, ticking = false;
+    var setStuck = function (on) {
+      header.style.transition = "none"; /* switch states without a visible slide */
+      header.classList.toggle("is-stuck", on);
+      header.classList.toggle("is-hidden", on);
+      void header.offsetHeight;
+      header.style.transition = "";
+      if (!on) measure();
+    };
+    var update = function () {
+      ticking = false;
+      var y = window.scrollY, stuck = header.classList.contains("is-stuck");
+      if (!stuck && y > slot.offsetHeight) { setStuck(true); lastY = y; return; }
+      if (stuck && y <= 2) { setStuck(false); lastY = y; return; }
+      if (stuck && Math.abs(y - lastY) > 6) {
+        var menuOpen = nav && nav.classList.contains("open");
+        header.classList.toggle("is-hidden", y > lastY && !menuOpen);
+        lastY = y;
+      }
+    };
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    header.addEventListener("focusin", function () { header.classList.toggle("is-hidden", false); });
+  }
+
   /* ---------- the stage: painting + dabs + zoom ---------- */
   function Stage(root, opts) {
     this.root = root; this.opts = opts || {};
@@ -138,10 +172,10 @@
   function stratum(e) {
     var s = exState(e);
     var tag = s === "upcoming" ? "Připravujeme" : s === "current" ? "Právě probíhá" : "Proběhlo";
-    return '<li class="stratum' + (s === "past" ? " is-past" : "") + '"><p class="when num">' + esc(fmtRange(e)) + "</p>" +
-      '<div class="where"><h3>' + esc(e.venue) + "</h3>" + (e.address ? "<p>" + esc(e.address) + "</p>" : e.city ? "<p>" + esc(e.city) + "</p>" : "") +
+    return '<li class="stratum is-' + s + '"><p class="when num">' + esc(fmtRange(e)) + "</p>" +
+      '<div class="where"><h3>' + esc(e.venue) + "</h3>" + (e.address ? '<p class="ex-place">' + esc(e.address) + "</p>" : e.city ? '<p class="ex-place">' + esc(e.city) + "</p>" : "") +
         (e.note ? '<p class="ex-note">' + esc(e.note) + "</p>" : "") +
-        (e.hours ? '<p class="ex-hours"><span>Otevírací doba</span>' + e.hours.map(esc).join("<br>") + "</p>" : "") +
+        (e.hours ? '<div class="ex-hours"><p class="ex-lab">Otevírací doba</p><dl>' + e.hours.map(function (h) { var i = h.indexOf(" "); return "<div><dt>" + esc(h.slice(0, i)) + '</dt><dd class="num">' + esc(h.slice(i + 1)) + "</dd></div>"; }).join("") + "</dl></div>" : "") +
         (e.leaflet ? '<p><a class="more" href="' + encodeURI(e.leaflet) + '" target="_blank" rel="noopener">Stáhnout leták (PDF)</a></p>' : "") + "</div>" +
       '<p class="tag">' + tag + "</p></li>";
   }
@@ -173,6 +207,9 @@
     }
     var state = {};
     groups.forEach(function (g) { state[g.key] = (params.get(g.key) || "").split(",").filter(Boolean); });
+    /* filters are always open on wider screens; on phones they fold away unless a filter is active */
+    var panel = $("#filter-panel");
+    if (panel && (window.matchMedia("(min-width: 601px)").matches || location.search.length > 1)) panel.open = true;
 
     filtersEl.innerHTML = groups.map(function (g) {
       return '<fieldset class="filter-group"><legend>' + esc(g.label) + '</legend><div class="chips">' +
@@ -205,6 +242,8 @@
       countEl.textContent = shown === 1 ? "1 obraz" : shown >= 2 && shown <= 4 ? shown + " obrazy" : shown + " obrazů";
       emptyEl.hidden = shown > 0;
       resetBtns.forEach(function (b) { b.hidden = !any; });
+      var nActive = groups.reduce(function (n, g) { return n + state[g.key].length; }, 0), fpc = $("#fp-count");
+      if (fpc) fpc.textContent = nActive ? "(" + nActive + ")" : "";
       var q = new URLSearchParams();
       groups.forEach(function (g) { if (state[g.key].length) q.set(g.key, state[g.key].join(",")); });
       var qs = q.toString();

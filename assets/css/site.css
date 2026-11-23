@@ -477,3 +477,92 @@ button { font: inherit; color: inherit; }
 /* home statement: on the light ground, separated by a rule, so it doesn't merge with the grey contact band */
 .section--statement { padding: 0 0 var(--s5); }
 .section--statement .statement { padding-top: var(--s5); background: linear-gradient(var(--rule), var(--rule)) top center / calc(100% - 2 * var(--gutter)) 1px no-repeat; }
+
+/* ================= phone & readability pass ================= */
+
+/* gallery: filter panel (always open on wide screens, folds on phones) */
+.filter-panel > summary { display: none; }
+@media (max-width: 600px) {
+  .filter-panel { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
+  .filter-panel > summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; list-style: none; cursor: pointer;
+    padding: 14px 0; font-size: .8125rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+  }
+  .filter-panel > summary::-webkit-details-marker { display: none; }
+  .filter-panel > summary::after { content: "+"; font-size: 1.4rem; font-weight: 300; letter-spacing: 0; line-height: 1; margin-left: auto; }
+  .filter-panel[open] > summary::after { content: "−"; }
+  .filter-panel .fp-count { color: var(--accent); }
+  .filter-panel .filters { border: 0; padding-top: 0; }
+
+  /* two even columns; each painting keeps its relative size inside its column, captions wrap cleanly */
+  .wall { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4) var(--s2); align-items: end; padding-top: var(--s4); }
+  .work { width: auto; }
+  .work .frame { width: calc((var(--w) + 30) * 1%); max-width: 100%; }
+  .work .cap { width: auto; max-width: none; margin-top: 10px; }
+  .work .cap .t { font-size: 1.125rem; }
+  .work .cap .m { white-space: normal; font-size: .8125rem; }
+  .scale-note { display: none; }
+}
+
+/* spolupráce on phones: compact steps, calmer text */
+@media (max-width: 600px) {
+  [data-page="process"] .station { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); column-gap: var(--s2); padding: var(--s3) 0; }
+  [data-page="process"] .station .n { grid-row: span 2; font-size: 2rem; }
+  [data-page="process"] .station h3 { margin-top: 2px; font-size: 1.25rem; }
+  [data-page="process"] .station p { margin-top: 6px; }
+  [data-page="process"] .section { padding: var(--s5) 0; }
+  [data-page="process"] .statement-body p { font-size: 1.1875rem; }
+  [data-page="process"] .statement-body p + p { font-family: var(--f-text); font-size: 1rem; line-height: 1.6; color: var(--ink-2); margin-top: var(--s2); }
+}
+
+/* výstavy: date and status stand out, details as labelled facts */
+.stratum .when { color: color-mix(in srgb, var(--accent) 72%, var(--ink)); }
+.stratum.is-past .when { color: var(--ink-3); }
+.stratum .tag { justify-self: start; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--rule-strong); }
+.stratum.is-upcoming .tag::before, .stratum.is-current .tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.stratum.is-current .tag { background: var(--ink); color: var(--ground); border-color: var(--ink); }
+.stratum .where .ex-place { color: var(--ink); }
+.stratum .where .ex-note { display: inline-block; margin-top: 10px; padding: 3px 10px; background: var(--linen); font-size: .875rem; }
+.stratum .where .ex-hours { margin-top: var(--s3); }
+.stratum .where .ex-lab { font-size: .75rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 6px; }
+.stratum .where .ex-hours dl { margin: 0; display: grid; gap: 2px; max-width: 15rem; }
+.stratum .where .ex-hours dl div { display: grid; grid-template-columns: 2.5rem 1fr; padding: 4px 0; border-bottom: 1px solid var(--rule); }
+.stratum .where .ex-hours dt { color: var(--ink-2); }
+.stratum .where .ex-hours dd { margin: 0; }
+@media (max-width: 760px) {
+  .stratum { padding: var(--s4) var(--s3); margin-bottom: var(--s3); background: var(--linen); border-bottom: 0; }
+  .stratum.is-past { background: none; padding-inline: 0; border-bottom: 1px solid var(--rule); }
+  .stratum .tag { order: -1; }
+  .stratum .where .ex-note { background: var(--ground); }
+  .strata { border-top: 0; }
+}
+
+/* kontakt: the form sits in its own framed panel with a heading */
+.form-panel { border: 1px solid var(--rule-strong); border-top: 2px solid var(--rule-line); padding: clamp(24px, 4vw, 48px); background: color-mix(in srgb, var(--ground) 60%, #fff); }
+.form-panel .input, .form-panel .select, .form-panel .textarea { background-color: transparent; }
+.form-title { font-size: clamp(1.75rem, 3vw, 2.4rem); }
+.form-intro { color: var(--ink-2); margin: 8px 0 var(--s4); }
+@media (max-width: 900px) {
+  [data-page="contact"] .contact-grid > div:first-child { display: contents; }
+  [data-page="contact"] .contact-grid .notice { order: 3; margin-top: 0 !important; }
+}
+
+/* facts tables (o mně, detail) stack on narrow phones */
+@media (max-width: 480px) {
+  .facts div { grid-template-columns: 1fr; gap: 4px; }
+}
+
+/* smart header: once the page scrolls, the header becomes a slim fixed bar
+   that slides away while reading down and comes back on the way up */
+.header-slot { position: relative; z-index: 20; }
+.site-header.is-stuck {
+  position: fixed; top: 0; left: 0; right: 0; max-width: none;
+  padding-top: 12px; padding-bottom: 12px;
+  padding-inline: max(var(--gutter), calc((100% - var(--maxw)) / 2 + var(--gutter)));
+  background: var(--ground); border-bottom: 1px solid var(--rule);
+  transition: transform .35s var(--ease);
+}
+.site-header.is-stuck.is-hidden { transform: translateY(-101%); }
+.site-header.is-stuck .brand .logo { width: 244px; height: 50px; }
+@media (max-width: 900px) { .site-header.is-stuck .brand .logo { width: 195px; height: 40px; } }
+@media (prefers-reduced-motion: reduce) { .site-header.is-stuck { transition: none; } }

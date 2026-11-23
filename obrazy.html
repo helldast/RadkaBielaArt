@@ -39,7 +39,10 @@
     <p class="lede">Obrazy jsou zobrazené ve vzájemném měřítku: větší plátno je i na obrazovce větší. Cenu podle kategorie najdete v <a href="cenik.html">ceníku</a>.</p>
     <p class="page-note">Barvy na fotografiích se mohou od skutečnosti mírně lišit.</p>
   </div>
-  <div class="filters" id="filters" aria-label="Filtry"></div>
+  <details class="filter-panel" id="filter-panel">
+    <summary>Filtrovat obrazy <span class="fp-count" id="fp-count"></span></summary>
+    <div class="filters" id="filters" aria-label="Filtry"></div>
+  </details>
   <div class="filter-bar">
     <p aria-live="polite"><span id="result-count" class="num">10 obrazů</span> <button type="button" class="linkish" data-reset hidden>Zrušit filtry</button></p>
     <p class="scale-note"><i aria-hidden="true"></i> 10 cm</p>
