@@ -566,3 +566,36 @@ button { font: inherit; color: inherit; }
 .site-header.is-stuck .brand .logo { width: 244px; height: 50px; }
 @media (max-width: 900px) { .site-header.is-stuck .brand .logo { width: 195px; height: 40px; } }
 @media (prefers-reduced-motion: reduce) { .site-header.is-stuck { transition: none; } }
+
+/* ceník: single "being sorted" note; compact rows on phones */
+.cats-note { margin-top: var(--s3); color: var(--ink-2); font-size: .9375rem; }
+.cat .works:empty { display: none; }
+@media (max-width: 600px) {
+  [data-page="pricing"] .section-head { margin-bottom: var(--s4); }
+  .cat { grid-template-columns: 3.5rem minmax(0, 1fr); padding: var(--s3) 0; column-gap: var(--s2); }
+  .cat .letter { font-size: 3rem; }
+}
+
+/* výstavy on wider screens: upcoming and current exhibitions as cards
+   (status + date on the left, details and opening hours side by side on the right);
+   past exhibitions stay as plain lines */
+@media (min-width: 761px) {
+  .strata:has(> .is-upcoming, > .is-current) { border-top: 0; }
+  .stratum.is-upcoming, .stratum.is-current {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    grid-template-areas: "tag where" "when where";
+    grid-template-rows: auto 1fr;
+    align-items: start; gap: var(--s2) var(--s5);
+    padding: var(--s4) var(--s5); margin-bottom: var(--s3);
+    background: var(--linen); border-bottom: 0;
+  }
+  .stratum.is-upcoming .tag, .stratum.is-current .tag { grid-area: tag; }
+  .stratum.is-upcoming .when, .stratum.is-current .when { grid-area: when; }
+  .stratum.is-upcoming .where, .stratum.is-current .where {
+    grid-area: where; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 15rem);
+    column-gap: var(--s5); align-content: start;
+  }
+  .stratum .where > * { grid-column: 1; }
+  .stratum .where .ex-note { justify-self: start; background: var(--ground); }
+  .stratum .where .ex-hours { grid-column: 2; grid-row: 1 / span 6; margin-top: 4px; }
+}

@@ -306,8 +306,10 @@
         '<div class="works">' + (works.length
           ? works.map(function (p) { return '<a href="obraz.html?id=' + encodeURIComponent(p.id) + '" title="' + esc(p.title) + '"><img src="' + esc(p.thumb) + '" alt="' + esc(p.title) + '" loading="lazy"></a>'; }).join("") +
             '<a class="more" href="obrazy.html?kategorie=' + esc(c.id) + '">Zobrazit v galerii</a>'
-          : "<p>Obrazy do kategorií právě zařazuji.</p>") + "</div></li>";
+          : "") + "</div></li>";
     }).join("");
+    /* until paintings are sorted into categories, say so once instead of under every row */
+    if (!RB.paintings.some(function (p) { return p.category; })) el.insertAdjacentHTML("afterend", '<p class="cats-note">Obrazy do kategorií právě zařazuji.</p>');
   }
 
   /* ---------- form ---------- */
