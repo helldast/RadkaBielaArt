@@ -599,3 +599,9 @@ button { font: inherit; color: inherit; }
   .stratum .where .ex-note { justify-self: start; background: var(--ground); }
   .stratum .where .ex-hours { grid-column: 2; grid-row: 1 / span 6; margin-top: 4px; }
 }
+
+/* tablet landscape (two columns on a squarish screen): don't stretch the hero to the full screen height —
+   that centred a small painting between big empty bands. Top-align it and give the painting more width. */
+@media (min-width: 901px) and (max-aspect-ratio: 3/2) {
+  .hero { min-height: 0; align-items: start; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); padding-top: clamp(20px, 3vw, 40px); }
+}
