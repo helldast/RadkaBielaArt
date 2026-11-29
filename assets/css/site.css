@@ -631,3 +631,54 @@ button { font: inherit; color: inherit; }
   .work { width: max-content; }
   .work .frame { width: calc(var(--w) * var(--cm)); max-width: 100%; }
 }
+
+/* hero on single-column screens (phone held sideways, tablets): the painting starts at the left edge with the text below,
+   instead of being pushed right and leaving an empty band */
+@media (max-width: 900px) { .hero .stage-box { justify-content: flex-start; } }
+
+/* o mně: until the portrait is added, the text uses the full width */
+.about > .prose:only-child { grid-column: 1 / -1; }
+
+/* 404 page */
+.notfound { padding-bottom: var(--s6); }
+.notfound .hero-actions { margin-top: var(--s4); }
+
+/* detail: "Zvětšit" sits in the line under the painting, beside "Všechny obrazy", never on the canvas */
+.stage-meta .zoom-btn {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 0;
+  background: none; border: 0; color: var(--ink); cursor: pointer;
+  font: inherit; letter-spacing: inherit; text-transform: inherit;
+}
+.stage-meta .zoom-btn svg { width: 14px; height: 14px; }
+.stage-meta .zoom-btn:hover { color: var(--accent); }
+.detail .plate:not(.zoomed) img { cursor: zoom-in; }
+
+/* full view: the painting alone on the gesso ground, title and size underneath */
+dialog.lb {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0;
+  padding: clamp(12px, 2vw, 28px) clamp(12px, 3vw, 48px); background: var(--ground); color: var(--ink);
+}
+dialog.lb[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; animation: lb-in .45s var(--ease); }
+dialog.lb::backdrop { background: var(--ground); }
+@keyframes lb-in { from { opacity: 0; } }
+.lb-close {
+  justify-self: end; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; min-height: 44px;
+  border: 1px solid var(--ink); background: none; color: var(--ink); cursor: pointer;
+  font-size: .75rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
+}
+.lb-close svg { width: 16px; height: 16px; }
+.lb figure { margin: 0; min-height: 0; display: flex; align-items: center; justify-content: center; padding: clamp(8px, 2vw, 24px) 0; cursor: zoom-out; }
+.lb figure img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; cursor: default; }
+.lb-cap { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; justify-content: center; text-align: center; }
+.lb-cap b { font-family: var(--f-display); font-weight: 400; font-size: 1.375rem; }
+.lb-cap span { color: var(--ink-2); font-size: .9375rem; }
+html.lb-open { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { dialog.lb[open] { animation: none; } }
+
+/* large monitors (wider than 1700px): the whole site may grow wider and the home painting larger,
+   so the work isn't a small island in empty space. Laptops, tablets and phones are unaffected. */
+@media (min-width: 1700px) {
+  :root { --maxw: min(2000px, 88vw); }
+  .hero .stage-box { height: min(75cqw, clamp(360px, calc(100svh - 230px), 960px)); }
+  .hero .plate img { max-height: min(75cqw, clamp(360px, calc(100svh - 230px), 960px)); }
+}

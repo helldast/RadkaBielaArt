@@ -15,7 +15,9 @@
   var ICON = {
     left: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>',
     right: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>',
-    out: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5M8 11h6"/></svg>'
+    out: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5M8 11h6"/></svg>',
+    expand: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>',
+    close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>'
   };
 
   /* ---------- helpers ---------- */
@@ -299,6 +301,29 @@
       '<a href="obraz?id=' + encodeURIComponent(nextP.id) + '"><span>Další</span><b>' + esc(nextP.title) + "</b></a></nav>";
     var st = new Stage($("#detail-stage").parentNode, { hint: "Klepněte na barvu a podívejte se zblízka na tah štětce." });
     st.render(p, false);
+    viewer(p, st);
+  }
+
+  /* ---------- full view: the whole painting as large as the screen allows ---------- */
+  function viewer(p, st) {
+    if (typeof HTMLDialogElement !== "function") return; /* very old browsers keep the normal page */
+    /* the button lives in the line under the painting, so nothing covers the canvas or the signature */
+    $(".stage-meta .count", st.root).insertAdjacentHTML("afterend", '<button type="button" class="zoom-btn">' + ICON.expand + " Zvětšit</button>");
+    var dlg = document.createElement("dialog");
+    dlg.className = "lb";
+    dlg.setAttribute("aria-label", p.title + ", celý obraz");
+    dlg.innerHTML = '<button type="button" class="lb-close">' + ICON.close + ' Zavřít</button>' +
+      '<figure><img src="' + esc(p.image) + '" alt="' + esc(p.alt || p.title) + '"></figure>' +
+      '<p class="lb-cap"><b>' + esc(p.title) + "</b><span>" + esc(technique(p)) + ", " + esc(p.size) + "</span></p>";
+    document.body.appendChild(dlg);
+    var open = function () { document.documentElement.classList.add("lb-open"); dlg.showModal(); };
+    $(".zoom-btn", st.root).addEventListener("click", open);
+    /* clicking the painting opens the full view too, unless a brushstroke detail is zoomed in */
+    st.img.addEventListener("click", function () { if (!st.plate.classList.contains("zoomed")) open(); });
+    $(".lb-close", dlg).addEventListener("click", function () { dlg.close(); });
+    /* a click anywhere except on the painting itself closes it */
+    dlg.addEventListener("click", function (e) { if (e.target.tagName !== "IMG") dlg.close(); });
+    dlg.addEventListener("close", function () { document.documentElement.classList.remove("lb-open"); });
   }
 
   /* ---------- price list ---------- */

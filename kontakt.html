@@ -86,7 +86,7 @@
           </div>
           <div class="field">
             <label for="f-email">E-mail</label>
-            <input class="input" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="err-email">
+            <input class="input" id="f-email" name="email" type="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}" autocomplete="email" inputmode="email" required aria-describedby="err-email">
             <p class="err" id="err-email"></p>
           </div>
         </div>
