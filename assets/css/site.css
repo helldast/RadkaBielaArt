@@ -615,3 +615,19 @@ button { font: inherit; color: inherit; }
 /* when to call: a quiet line under each phone number */
 .call-hours { display: block; font-size: .8125rem; color: var(--ink-3); margin-top: 2px; }
 .contact-lines .call-hours { font-size: .875rem; color: var(--ink-2); margin-top: -4px; }
+
+/* ceník: the "sale starts in 2027" notice comes first, right under the title, so the empty prices make sense */
+.section--notice { padding-top: 0; }
+
+/* kontakt: on desktop the whole page fits, so the "#formular" jump lands at the top (title, contacts and form together);
+   on phones it still jumps straight to the form */
+@media (min-width: 901px) { #formular { scroll-margin-top: 600px; } }
+
+/* gallery wall (flex layout above phone width): full rows run edge to edge, a short last row stays left with normal gaps */
+@media (min-width: 601px) {
+  .wall { justify-content: space-between; }
+  .wall::after { content: ""; flex: auto; }
+  /* each painting takes the room of its picture or its caption, whichever is wider, so captions never overlap or run off the edge */
+  .work { width: max-content; }
+  .work .frame { width: calc(var(--w) * var(--cm)); max-width: 100%; }
+}
