@@ -292,10 +292,10 @@ window.RB = {
       city: "Hlučín",
       address: "Opavská 124/18, Hlučín",
       note: "Vstup zdarma",
-      hours: ["Po 8.00–18.00", "Út 8.00–15.30", "St 8.00–15.30", "Čt 10.00–18.00", "Pá 8.00–14.00"],
+      hours: ["Po–St 8.00–15.30", "Čt 10.00–18.00", "Pá 8.00–14.00"],
       leaflet: "accessories/exhibitions/Leaflet - exhibition1.pdf",
       from: "2027-01-05",
-      to: "2027-01-31"
+      to: "2027-02-28"
     },
     {
       venue: "Dům kultury Akord",

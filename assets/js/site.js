@@ -7,6 +7,11 @@
   var params = new URLSearchParams(location.search);
   var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* clean addresses: someone arriving on /obrazy.html or /index.html sees /obrazy or / instead */
+  if (location.protocol !== "file:" && /\.html$/.test(location.pathname) && window.history && history.replaceState) {
+    history.replaceState(null, "", location.pathname.replace(/index\.html$/, "").replace(/\.html$/, "") + location.search + location.hash);
+  }
+
   var ICON = {
     left: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>',
     right: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>',
@@ -158,7 +163,7 @@
         count.innerHTML = "<b>" + pad(idx + 1) + "</b> / " + pad(feat.length) + " · " + esc(p.title) + " · " + esc(p.size);
         title.textContent = p.title;
         meta.innerHTML = esc(technique(p)) + ", " + esc(p.size) + " · " + statusHTML(p);
-        link.href = "obraz.html?id=" + encodeURIComponent(p.id);
+        link.href = "obraz?id=" + encodeURIComponent(p.id);
         if (live && animate) live.textContent = "Obraz " + (idx + 1) + " z " + feat.length + ": " + p.title;
       };
       if (feat.length < 2) $(".steppers", hero).hidden = true;
@@ -221,7 +226,7 @@
     }).join("");
 
     wall.innerHTML = RB.paintings.map(function (p) {
-      return '<li class="work" data-id="' + esc(p.id) + '" style="--w:' + p.w + ";--h:" + p.h + '"><a href="obraz.html?id=' + encodeURIComponent(p.id) + '">' +
+      return '<li class="work" data-id="' + esc(p.id) + '" style="--w:' + p.w + ";--h:" + p.h + '"><a href="obraz?id=' + encodeURIComponent(p.id) + '">' +
         '<div class="frame"><img src="' + esc(p.thumb) + '" alt="' + esc(p.alt || p.title) + '" loading="lazy" width="' + p.w * 10 + '" height="' + p.h * 10 + '"></div>' +
         '<div class="cap"><span class="t">' + esc(p.title) + '</span><span class="m">' + esc(p.size) + " · " + esc(L("technique", p.technique)) + "</span>" +
         statusHTML(p) + "</div></a></li>";
@@ -264,23 +269,23 @@
     var root = $("#detail"); if (!root) return;
     var i = byId(params.get("id") || "");
     if (i < 0) {
-      root.innerHTML = '<div class="empty"><h1 class="page-title">Obraz jsme nenašli</h1><p>Odkaz je možná neúplný, nebo byl obraz z nabídky odebrán.</p><a class="btn" href="obrazy.html">Zpět na všechny obrazy</a></div>';
+      root.innerHTML = '<div class="empty"><h1 class="page-title">Obraz jsme nenašli</h1><p>Odkaz je možná neúplný, nebo byl obraz z nabídky odebrán.</p><a class="btn" href="obrazy">Zpět na všechny obrazy</a></div>';
       return;
     }
     var p = RB.paintings[i], n = RB.paintings.length;
     document.title = p.title + " · Radka Biela Art";
-    var cat = p.category ? '<a href="cenik.html#kategorie-' + esc(p.category) + '">Kategorie ' + esc(p.category) + "</a>" : 'Bude upřesněna · <a href="cenik.html">Ceník</a>';
+    var cat = p.category ? '<a href="cenik#kategorie-' + esc(p.category) + '">Kategorie ' + esc(p.category) + "</a>" : 'Bude upřesněna · <a href="cenik">Ceník</a>';
     var action;
-    if (p.status === "prodano") action = '<p class="detail-note">Tento obraz už má nového majitele. Rádi byste podobný? Napište mi, domluvíme obraz na zakázku.</p><div class="hero-actions"><a class="btn" href="kontakt.html?typ=zakazka&obraz=' + encodeURIComponent(p.id) + '#formular">Poptat podobný obraz</a></div>';
-    else if (p.status === "rezervovano") action = '<p class="detail-note">Obraz je momentálně rezervován. Můžete se zapsat jako náhradník.</p><div class="hero-actions"><a class="btn" href="kontakt.html?typ=dotaz&obraz=' + encodeURIComponent(p.id) + '#formular">Napsat dotaz</a></div>';
-    else if (p.status === "rozpracovano") action = '<p class="detail-note">Na tomto obraze právě pracuji. Zájem si můžete zarezervovat předem.</p><div class="hero-actions"><a class="btn" href="kontakt.html?typ=rezervace&obraz=' + encodeURIComponent(p.id) + '#formular">Rezervovat předem</a></div>';
-    else action = '<p class="detail-note">Prodej obrazů zahájím pravděpodobně v roce 2027. Už teď si ale tento obraz můžete nezávazně rezervovat.</p><div class="hero-actions"><a class="btn" href="kontakt.html?typ=rezervace&obraz=' + encodeURIComponent(p.id) + '#formular">Rezervovat obraz ' + ICON.right + '</a><a class="more" href="spoluprace.html">Jak to probíhá</a></div>';
+    if (p.status === "prodano") action = '<p class="detail-note">Tento obraz už má nového majitele. Rádi byste podobný? Napište mi, domluvíme obraz na zakázku.</p><div class="hero-actions"><a class="btn" href="kontakt?typ=zakazka&obraz=' + encodeURIComponent(p.id) + '#formular">Poptat podobný obraz</a></div>';
+    else if (p.status === "rezervovano") action = '<p class="detail-note">Obraz je momentálně rezervován. Můžete se zapsat jako náhradník.</p><div class="hero-actions"><a class="btn" href="kontakt?typ=dotaz&obraz=' + encodeURIComponent(p.id) + '#formular">Napsat dotaz</a></div>';
+    else if (p.status === "rozpracovano") action = '<p class="detail-note">Na tomto obraze právě pracuji. Zájem si můžete zarezervovat předem.</p><div class="hero-actions"><a class="btn" href="kontakt?typ=rezervace&obraz=' + encodeURIComponent(p.id) + '#formular">Rezervovat předem</a></div>';
+    else action = '<p class="detail-note">Prodej obrazů zahájím pravděpodobně v roce 2027. Už teď si ale tento obraz můžete nezávazně rezervovat.</p><div class="hero-actions"><a class="btn" href="kontakt?typ=rezervace&obraz=' + encodeURIComponent(p.id) + '#formular">Rezervovat obraz ' + ICON.right + '</a><a class="more" href="spoluprace">Jak to probíhá</a></div>';
 
     var prevP = RB.paintings[(i - 1 + n) % n], nextP = RB.paintings[(i + 1) % n];
     root.innerHTML =
       '<div class="detail"><div class="stage" id="detail-stage"><div class="stage-box"><div class="plate"><img src="' + esc(p.image) + '" alt="' + esc(p.alt || p.title) + '">' +
       '<button type="button" class="unzoom">' + ICON.out + ' Celý obraz</button></div></div>' +
-      '<p class="stage-meta"><span class="count num"><b>' + pad(i + 1) + "</b> / " + pad(n) + '</span><a href="obrazy.html">Všechny obrazy</a></p></div>' +
+      '<p class="stage-meta"><span class="count num"><b>' + pad(i + 1) + "</b> / " + pad(n) + '</span><a href="obrazy">Všechny obrazy</a></p></div>' +
       '<div class="detail-copy"><h1>' + esc(p.title) + "</h1>" +
       '<div class="dabs" aria-label="Detaily malby"></div><p class="dab-label" aria-live="polite"></p>' +
       '<dl class="facts">' +
@@ -290,8 +295,8 @@
       "<div><dt>Námět</dt><dd>" + esc(L("subject", p.subject)) + "</dd></div>" +
       "<div><dt>Dostupnost</dt><dd>" + statusHTML(p) + "</dd></div>" +
       "<div><dt>Cenová kategorie</dt><dd>" + cat + "</dd></div></dl>" + action + '<p class="page-note">Barvy na fotografii se mohou od skutečnosti mírně lišit.</p>' + "</div></div>" +
-      '<nav class="pager" aria-label="Další obrazy"><a href="obraz.html?id=' + encodeURIComponent(prevP.id) + '"><span>Předchozí</span><b>' + esc(prevP.title) + "</b></a>" +
-      '<a href="obraz.html?id=' + encodeURIComponent(nextP.id) + '"><span>Další</span><b>' + esc(nextP.title) + "</b></a></nav>";
+      '<nav class="pager" aria-label="Další obrazy"><a href="obraz?id=' + encodeURIComponent(prevP.id) + '"><span>Předchozí</span><b>' + esc(prevP.title) + "</b></a>" +
+      '<a href="obraz?id=' + encodeURIComponent(nextP.id) + '"><span>Další</span><b>' + esc(nextP.title) + "</b></a></nav>";
     var st = new Stage($("#detail-stage").parentNode, { hint: "Klepněte na barvu a podívejte se zblízka na tah štětce." });
     st.render(p, false);
   }
@@ -304,8 +309,8 @@
       return '<li class="cat" id="kategorie-' + esc(c.id) + '"><span class="letter">' + esc(c.id) + "</span>" +
         (c.price ? '<span class="price num">' + esc(c.price) + "</span>" : '<span class="price tbd">Cena bude doplněna</span>') +
         '<div class="works">' + (works.length
-          ? works.map(function (p) { return '<a href="obraz.html?id=' + encodeURIComponent(p.id) + '" title="' + esc(p.title) + '"><img src="' + esc(p.thumb) + '" alt="' + esc(p.title) + '" loading="lazy"></a>'; }).join("") +
-            '<a class="more" href="obrazy.html?kategorie=' + esc(c.id) + '">Zobrazit v galerii</a>'
+          ? works.map(function (p) { return '<a href="obraz?id=' + encodeURIComponent(p.id) + '" title="' + esc(p.title) + '"><img src="' + esc(p.thumb) + '" alt="' + esc(p.title) + '" loading="lazy"></a>'; }).join("") +
+            '<a class="more" href="obrazy?kategorie=' + esc(c.id) + '">Zobrazit v galerii</a>'
           : "") + "</div></li>";
     }).join("");
     /* until paintings are sorted into categories, say so once instead of under every row */
