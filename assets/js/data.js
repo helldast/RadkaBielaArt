@@ -290,7 +290,7 @@ window.RB = {
     {
       venue: "Kulturní dům Hlučín",
       city: "Hlučín",
-      address: "Opavská 124/18, Hlučín",
+      address: "Ostravská 124/18, Hlučín",
       note: "Vstup zdarma",
       hours: ["Po–St 8.00–15.30", "Čt 10.00–18.00", "Pá 8.00–14.00"],
       leaflet: "accessories/exhibitions/Leaflet - exhibition1.pdf",
